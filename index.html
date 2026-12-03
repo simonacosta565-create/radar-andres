@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Radar de Noticias Andrés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Courier+Prime:wght@700&display=swap">
+<style>
+/* VOICE work: briefing diario para el equipo de un candidato
+   IDEA la pauta de una sala de redacción: lo del día, lo que se recomienda contar y el guion listo
+   PICTURE banda negra con las 3 noticias recomendadas de la semana como fichas grandes
+   COLOUR gris Día D, negro, amarillo #fdb813; rojo para seguridad, verde para emprendimiento
+   TYPE Archivo + Courier Prime para etiquetas (marca Día D)
+   LAYOUT banda negra arriba con fecha y recomendadas; debajo filtros y lista en 2 columnas, 1 en móvil */
+:root{color-scheme:light dark;--bg:light-dark(#ececec,#141414);--ink:light-dark(#121212,#eeeeee);--mut:light-dark(#5f5f5f,#a6a6a6);--card:light-dark(#ffffff,#1e1e1e);--rule:light-dark(#c9c9c9,#3a3a3a);--yel:#fdb813;--band:#121212;--seg:light-dark(#c8371e,#ff7a5c);--emp:light-dark(#2f7d4f,#5fd08f);--chip:light-dark(#f3f3f3,#2a2a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.mono{font-family:"Courier Prime","Courier New",monospace;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.wrap{max-width:1240px;margin:0 auto}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:28px}
+.kick{display:flex;align-items:center;gap:8px;font-size:13px;color:#cfcfcf}
+.sq{width:9px;height:9px;background:var(--yel);display:inline-block;flex:none}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin:10px 0 18px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+.when{font-size:14px;color:#cfcfcf;text-align:right}
+.when b{display:block;color:var(--yel);font-size:20px}
+.resumen{max-width:70ch;color:#e6e6e6;margin:0 0 18px}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.pick{background:#1f1f1f;border-top:4px solid var(--yel);padding:14px 16px;display:flex;flex-direction:column;gap:8px;color:#fff;text-decoration:none}
+.pick:hover,.pick:focus-visible{background:#2a2a2a;outline:none}
+.pick .t{font-weight:800;font-size:18px;line-height:1.2}
+.pick .d{font-size:28px;font-weight:800;color:var(--yel);line-height:1}
+.pick .m{font-size:12px;color:#bdbdbd}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:18px;border-bottom:1px dashed var(--rule)}
+.bar button,.bar select{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--card);color:var(--ink);padding:8px 12px;min-height:40px;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar .sp{flex:1}
+.bar label{font-size:13px;color:var(--mut)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:16px;padding-block:20px 48px}
+.card{background:var(--card);padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--rule)}
+.card.seguridad{border-left-color:var(--seg)}.card.emprendimiento{border-left-color:var(--emp)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
+.tag{background:var(--chip);padding:3px 8px}
+.tag.seguridad{color:var(--seg)}.tag.emprendimiento{color:var(--emp)}
+.tag.star{background:var(--yel);color:#121212}
+.card h2{font-size:20px;line-height:1.2;margin:0;font-weight:800;letter-spacing:-.01em}
+.src{font-size:13px;color:var(--mut)}
+.src a{color:inherit}
+.dato{display:flex;gap:10px;align-items:baseline;background:var(--chip);padding:8px 10px}
+.dato b{font-size:24px;font-weight:800;white-space:nowrap}
+.dato span{font-size:14px}
+.lbl{font-size:12px;color:var(--mut);margin-bottom:2px}
+.ang p,.vo p{margin:0}
+.vo{border-left:3px solid var(--yel);padding-left:10px}
+.vo p{font-size:15px}
+.copy{align-self:flex-start;font:inherit;font-size:13px;border:1px solid var(--rule);background:transparent;color:var(--ink);padding:6px 10px;cursor:pointer;min-height:36px}
+.empty{background:var(--card);padding:28px;max-width:680px;margin:24px 0}
+.empty h2{margin:0 0 6px;font-size:22px}
+.foot{font-size:12px;color:var(--mut);padding-block:0 32px}
+@media(max-width:600px){.when{text-align:left}.head{align-items:flex-start}}
+</style>
+</head><body>
+<header class="top"><div class="wrap pad">
+  <div class="kick mono"><span class="sq"></span>Día D · Andrés Ardila</div>
+  <div class="head">
+    <h1>Radar de noticias</h1>
+    <div class="when mono" id="when">Seguridad y emprendimiento<b id="fecha">—</b></div>
+  </div>
+  <p class="resumen" id="resumen">Cada mañana llegan aquí las noticias de seguridad y emprendimiento de Floridablanca, el área metropolitana de Bucaramanga y el país, con el ángulo para Andrés y un guion de voz en off listo para motion graphics.</p>
+  <div class="picks" id="picks"></div>
+</div></header>
+
+<main class="wrap pad">
+  <div class="bar" role="toolbar" aria-label="Filtros">
+    <button id="f-todo" data-tema="" aria-pressed="true">Todo</button>
+    <button id="f-seg" data-tema="seguridad" aria-pressed="false">Seguridad</button>
+    <button id="f-emp" data-tema="emprendimiento" aria-pressed="false">Emprendimiento</button>
+    <span class="sp"></span>
+    <label for="ambito">Ámbito</label>
+    <select id="ambito"><option value="">Regional y nacional</option><option value="regional">Regional</option><option value="nacional">Nacional</option></select>
+    <label for="dia">Día</label>
+    <select id="dia"></select>
+  </div>
+  <div id="list" class="list"></div>
+  <div id="empty" class="empty" hidden>
+    <h2>Todavía no hay noticias cargadas</h2>
+    <p>Cada día, temprano en la mañana, se publican aquí las noticias con su ángulo y su guion. Si no aparece nada, vuelve a abrir la página en unos minutos.</p>
+  </div>
+  <p class="foot">Las ★ son las noticias recomendadas para que Andrés hable esta semana. Verifica siempre la fuente antes de publicar.</p>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(String(u||''))?esc(u):'';
+const fmt=f=>{try{const [y,m,d]=String(f).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'})}catch(e){return esc(f)}};
+let days=[],cur=null,tema='',ambito='';
+
+function render(){
+  const day=days.find(d=>d.id===cur)||days[0];
+  $('#empty').hidden=!!day;
+  if(!day){$('#list').innerHTML='';$('#picks').innerHTML='';return;}
+  const D=day.data;
+  $('#fecha').textContent=fmt(D.fecha||day.id);
+  if(D.resumen)$('#resumen').textContent=D.resumen;
+  const ns=Array.isArray(D.noticias)?D.noticias:[];
+  const rec=ns.filter(n=>n.recomendada);
+  $('#picks').innerHTML=rec.map(n=>`<a class="pick" href="#n-${esc(n.id)}"><span class="m mono">★ ${esc(n.tema)} · ${esc(n.ambito)}</span>${n.dato?`<span class="d">${esc(n.dato)}</span>`:''}<span class="t">${esc(n.titulo)}</span><span class="m">${esc(n.fuente)}</span></a>`).join('');
+  const show=ns.filter(n=>(!tema||n.tema===tema)&&(!ambito||n.ambito===ambito));
+  $('#list').innerHTML=show.map(n=>`<article class="card ${esc(n.tema)}" id="n-${esc(n.id)}">
+    <div class="tags mono">${n.recomendada?'<span class="tag star">★ Recomendada</span>':''}<span class="tag ${esc(n.tema)}">${esc(n.tema)}</span><span class="tag">${esc(n.ambito)}</span></div>
+    <h2>${esc(n.titulo)}</h2>
+    <div class="src">${safeUrl(n.url)?`<a href="${safeUrl(n.url)}" target="_blank" rel="noopener">${esc(n.fuente)}</a>`:esc(n.fuente)}${n.publicada?` · ${esc(n.publicada)}`:''}</div>
+    <p style="margin:0">${esc(n.resumen)}</p>
+    ${n.dato?`<div class="dato"><b>${esc(n.dato)}</b><span>${esc(n.dato_texto)}</span></div>`:''}
+    <div class="ang"><div class="lbl mono">Cómo lo cuenta Andrés</div><p>${esc(n.angulo)}</p></div>
+    <div class="vo"><div class="lbl mono">Voz en off para motion graphics</div><p>${esc(n.vo)}</p></div>
+    <button class="copy" data-vo="${esc(n.vo)}">Copiar guion</button>
+  </article>`).join('')||'<p>No hay noticias con este filtro.</p>';
+  $('#dia').innerHTML=days.map(d=>`<option value="${esc(d.id)}" ${d.id===day.id?'selected':''}>${esc(fmt(d.data.fecha||d.id))}</option>`).join('');
+}
+
+document.querySelectorAll('[data-tema]').forEach(b=>b.addEventListener('click',()=>{tema=b.dataset.tema;document.querySelectorAll('[data-tema]').forEach(x=>x.setAttribute('aria-pressed',x===b));render();}));
+$('#ambito').addEventListener('change',e=>{ambito=e.target.value;render();});
+$('#dia').addEventListener('change',e=>{cur=e.target.value;render();});
+$('#list').addEventListener('click',async e=>{
+  const b=e.target.closest('.copy');if(!b)return;
+  try{await navigator.clipboard.writeText(b.dataset.vo);b.textContent='Copiado';}
+  catch(err){const p=b.previousElementSibling.querySelector('p');const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Texto seleccionado';}
+  setTimeout(()=>b.textContent='Copiar guion',2000);
+});
+
+render();
+fetch('dias.json?v='+Date.now()).then(r=>r.json()).then(arr=>{
+  days=(Array.isArray(arr)?arr:[]).map(d=>({id:d.fecha,data:d})).sort((a,b)=>a.id<b.id?1:-1);
+  cur=days[0]?.id||null;render();
+}).catch(()=>{$('#empty').hidden=false;});
+}
+</script>
+</body></html>

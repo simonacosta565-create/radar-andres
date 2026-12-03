@@ -1,0 +1,113 @@
+[
+ {
+  "fecha": "2026-12-03",
+  "resumen": "Semana marcada por la violencia en el área metropolitana: Floridablanca casi duplica sus homicidios frente a 2025. En emprendimiento, Santander gana premios nacionales y el gran reto del país es que los negocios sobrevivan.",
+  "noticias": [
+   {
+    "id": "flori-homicidios",
+    "recomendada": true,
+    "tema": "seguridad",
+    "ambito": "regional",
+    "titulo": "Floridablanca pasó de 22 a 40 homicidios en un año",
+    "fuente": "Vanguardia",
+    "url": "https://www.vanguardia.com/judicial/2026/11/08/las-cinco-bandas-que-azotan-el-area-metropolitana-de-bucaramanga/",
+    "publicada": "8 nov 2026",
+    "resumen": "La Policía Metropolitana identifica cinco estructuras (Tren de Aragua, Los del Sur, San Rafa, Villas y Claverianos) ligadas al microtráfico, la extorsión y los homicidios en el área. En Floridablanca los sectores más golpeados son La Cumbre y Santa Ana.",
+    "dato": "22 → 40",
+    "dato_texto": "homicidios en Floridablanca, 2025 vs. 2026",
+    "angulo": "Andrés desde La Cumbre o Santa Ana, sin señalar culpables: lo que siente la gente del barrio y qué se necesita para recuperar la tranquilidad. Cercano, no alarmista.",
+    "vo": "En Floridablanca los homicidios pasaron de 22 a 40 en un solo año. La Cumbre y Santa Ana son los sectores más golpeados. Detrás de esas cifras hay familias y barrios que quieren volver a caminar tranquilos. Esto no es un número más: es nuestra casa."
+   },
+   {
+    "id": "bosque-norte",
+    "recomendada": false,
+    "tema": "seguridad",
+    "ambito": "regional",
+    "titulo": "Ataque en una fiesta en Bosque Norte deja tres muertos y cuatro heridos",
+    "fuente": "Vanguardia",
+    "url": "https://www.vanguardia.com/judicial/2026/11/30/pudo-ocurrir-una-masacre-en-el-barrio-bosque-norte-de-bucaramanga/",
+    "publicada": "30 nov 2026",
+    "resumen": "Dos hombres dispararon contra personas que celebraban un cumpleaños en Bucaramanga. Las autoridades investigan un posible ajuste de cuentas. En el área metropolitana, los homicidios por venganzas subieron 79% entre enero y agosto.",
+    "dato": "+79%",
+    "dato_texto": "homicidios por ajuste de cuentas en el área, ene–ago 2026",
+    "angulo": "Usarlo como contexto, no como pieza propia: el área metropolitana es una sola y lo que pasa en Bucaramanga toca a Floridablanca. Cuidar el tono con las víctimas.",
+    "vo": "Una celebración terminó en tragedia en Bosque Norte. Y no es un caso aislado: en el área metropolitana los homicidios por ajustes de cuentas subieron 79% este año. La seguridad de Bucaramanga y la de Floridablanca son la misma pelea."
+   },
+   {
+    "id": "masacres-pais",
+    "recomendada": false,
+    "tema": "seguridad",
+    "ambito": "nacional",
+    "titulo": "Las masacres suben en 2026: 87 según Mindefensa hasta octubre",
+    "fuente": "Infobae",
+    "url": "https://www.infobae.com/colombia/2026/11/24/masacres-aumentan-en-colombia-durante-2026-mindefensa-registra-87-y-observadorescol-reporta-111/",
+    "publicada": "24 nov 2026",
+    "resumen": "Mindefensa registra 87 masacres entre enero y octubre (13% más que en 2025) y Observadores Colombia cuenta 111 hasta el 23 de noviembre. Norte de Santander aparece entre los departamentos con más casos.",
+    "dato": "87",
+    "dato_texto": "masacres en Colombia, ene–oct 2026 (+13%)",
+    "angulo": "Dato de contexto nacional para un motion corto. Mantener neutralidad: hablar del problema, no del gobierno.",
+    "vo": "En Colombia van 87 masacres en lo que va de 2026, la cifra más alta de los últimos cinco años. La violencia no es un tema de un solo territorio: es un reto de todo el país, y empieza a resolverse en cada barrio."
+   },
+   {
+    "id": "campuslands",
+    "recomendada": true,
+    "tema": "emprendimiento",
+    "ambito": "regional",
+    "titulo": "Campuslands, de Bucaramanga, gana el Premio Emprender Paz 2026",
+    "fuente": "Vanguardia",
+    "url": "https://www.vanguardia.com/area-metropolitana/bucaramanga/2026/11/13/empresa-bumanguesa-se-llevo-el-premio-emprender-paz-2026-asi-es-su-modelo-educativo/",
+    "publicada": "13 nov 2026",
+    "resumen": "Forma en tecnología a jóvenes vulnerables de 18 a 28 años. De 706 jóvenes que pasaron por el programa, 626 consiguieron empleo. Es el primer emprendimiento santandereano en ganar el premio.",
+    "dato": "626 de 706",
+    "dato_texto": "jóvenes con empleo tras el programa",
+    "angulo": "Historia de luchadores perfecta: jóvenes que cambian su vida con oportunidades. Andrés puede visitarlos o contarla como ejemplo de lo que Floridablanca necesita para sus jóvenes.",
+    "vo": "Aquí al lado, en Bucaramanga, Campuslands forma en tecnología a jóvenes que nadie les había dado una oportunidad. De 706 que pasaron por el programa, 626 ya tienen empleo. Así se le gana terreno a la violencia: con oportunidades."
+   },
+   {
+    "id": "premio-comultrasan",
+    "recomendada": false,
+    "tema": "emprendimiento",
+    "ambito": "regional",
+    "titulo": "Negocios santandereanos ganan el Premio Emprender de Comultrasan",
+    "fuente": "Vanguardia",
+    "url": "https://www.vanguardia.com/economia/2026/11/27/estos-son-los-ganadores-del-premio-emprender-de-la-financiera-comultrasan-2026/",
+    "publicada": "27 nov 2026",
+    "resumen": "Entre los ganadores están Cavalier Co y La Guarida de Yeyo (Bucaramanga), Chocolate Casero Horeb (Lebrija), Apiario Natural Miel (San Vicente de Chucurí) y Ruta del Bocadillo (Vélez).",
+    "dato": "XIII",
+    "dato_texto": "edición del premio, entregado en Neomundo",
+    "angulo": "Material para buscar nuevos luchadores: contactar a un ganador del área metropolitana para una historia del formato Luchadores de Florida.",
+    "vo": "Chocolate casero, miel, bocadillo y comercio local: los emprendedores de Santander se llevaron varios de los premios Emprender de este año. Gente que empezó con poco y hoy es ejemplo. Esa es la Santander que queremos mostrar."
+   },
+   {
+    "id": "expoemprende",
+    "recomendada": false,
+    "tema": "emprendimiento",
+    "ambito": "regional",
+    "titulo": "ExpoEmprende Navidad abrió la temporada para los emprendedores de Santander",
+    "fuente": "Vanguardia",
+    "url": "https://www.vanguardia.com/economia/2026/11/24/expoemprende-navidad-2026-el-gran-plan-que-abrira-la-temporada-de-fin-de-ano-en-santander/",
+    "publicada": "24 nov 2026",
+    "resumen": "La feria se hizo el 28 y 29 de noviembre en Neomundo como vitrina para marcas y talento regional de cara a la Navidad.",
+    "dato": "28–29 nov",
+    "dato_texto": "feria en Neomundo, Bucaramanga",
+    "angulo": "Gancho de temporada: invitar a comprar local en Navidad. Andrés puede recorrer negocios de Floridablanca con este mensaje, sin entregar nada.",
+    "vo": "Esta Navidad, cada regalo puede ser un empujón para un emprendedor de nuestra tierra. Antes de ir al centro comercial, mire lo que hacen sus vecinos. Comprar local también es construir ciudad."
+   },
+   {
+    "id": "confecamaras",
+    "recomendada": true,
+    "tema": "emprendimiento",
+    "ambito": "nacional",
+    "titulo": "Confecámaras: el reto en Colombia no es crear empresa, es sostenerla",
+    "fuente": "Semana",
+    "url": "https://www.semana.com/economia/empresas/articulo/hoy-el-reto-en-colombia-no-es-crear-empresa-es-sostenerse-balance-del-presidente-de-confecamaras-en-su-primer-ano-de-gestion/202607/",
+    "publicada": "24 nov 2026",
+    "resumen": "La creación de empresas creció cerca de 4% entre 2024 y 2025, pero dos de cada tres empresas no superan los cinco años en el registro, según el presidente de Confecámaras.",
+    "dato": "2 de 3",
+    "dato_texto": "empresas no llegan a los 5 años",
+    "angulo": "Encaja con las banderas de Andrés: acompañar al emprendedor después de que abre, no solo el día de la foto. Puede conectarlo con las microempresas de Floridablanca.",
+    "vo": "En Colombia crear empresa ya no es el problema. El problema es sostenerla: dos de cada tres no llegan a los cinco años. Al emprendedor no hay que aplaudirlo el día que abre; hay que acompañarlo para que no cierre."
+   }
+  ]
+ }
+]
